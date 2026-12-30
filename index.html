@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juri Altuwaijiri — Portfolio</title>
+<meta name="claude:search" content="A game-style parallax portfolio prototype for Juri. Scroll as trees part around a small Earth, read an introduction, parent dedication and media spotlight, click pins on a world map and preview a guestbook.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:#080B12;font-family:Inter,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+section{scroll-margin-top:0}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 3.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.topo{animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(30px,-22px) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.eye,.topo{animation:none}}
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;letter-spacing:0}
+[dir=rtl] h1{line-height:1.3}
+.flow{stroke-dasharray:3 60;animation:flow 3s linear infinite}
+@keyframes flow{from{stroke-dashoffset:63}to{stroke-dashoffset:0}}
+.spin{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.flow,.spin{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.25.9/babel.min.js"></script>
+<script>window.ASSETS={"./assets/certificates/osaka-hamadohri-2026.jpg": "files/99ac1c164f.webp", "./assets/certificates/ulom-research-letter-2023.jpg": "files/c4ec59fbe6.webp", "./assets/certificates/recommendation-alkadi.jpg": "files/bd9b7cba07.webp", "./assets/certificates/consulting-championship-2026.jpg": "files/befb5f8dee.webp", "./assets/certificates/ccsit-student-council.jpg": "files/f2bc368318.webp", "./assets/certificates/recommendation-aldakhel.jpg": "files/46fee0d198.webp", "./assets/certificates/ibm-data-science.jpg": "files/48db6d641b.webp", "./assets/certificates/mawhiba-membership.jpg": "files/5779648601.webp", "./assets/previews/romania-poster.jpg": "files/e54b704a35.webp", "./assets/previews/impact-lab.jpg": "files/e7a15126a3.jpg", "./assets/previews/energy-track.jpg": "files/35b163fce6.jpg", "./assets/previews/lithium.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAMgAyAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAJJAZ4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACis/XdWj0HQ73VpoZZobOFppEi27tqjJxkgdPeoNI1x9W8h/7KvbaG4thcxTTeWUYHGF+VjhsMDg+/pQBr0VWvtQtNNt/tF7cxW8JdUDyNgFmOAPqScYqzQAUUVWm1CzgvrayluYkurkMYYWb5pAoyxA7gZGfrQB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fA6SQRI53rCUjO5MHKpgkZHHOaAPbKZLLHBE0ssixxqMs7nAA9zXmt14y1X+3bfStP1bR0jFpBPbXF5JtTUC0hDqhUNuwBtwpB3HPI4rO1XxPqmo+HPHE9xqWkz2ek3E9tHZy2iuJgAhTcS/qSOnJ+mKAPXqK80g8Z6vd+KotKtrvSLSKNLJ4o7qQob6ORQZDEAp3EZ2gKRgrzkHjS8B+KtQ17UtStNSIMsKJKhg2PAyM7gMjryMgAFHG4EH1wADuaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBNoLBsDI6GloooAKTYuc7RnOc470tFABSKqooVQAB2ApaKACk2jduwN2MZ70tFACEA9QDj1paKKAK2o2h1DTLqzE8kBuIXi82LG6PcCNwz3Gc1y3hn4eWHh3U7bUV+yfaba1NqjWlmtsJFO3LSYJLv8o5JxyeOa7KigAooooAKQgEgkAkdKWigApCAeoBxzzS0UAFFFFABSbQGLYGT1NLRQAUhAPUZxS0UAIVVuqg8Y5HajaMk4GTweKWigBNq/L8o+Xpx0paKKAEKgkEgZHQ+lAVVzgAZOTgdaWigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9k=", "./assets/previews/ion-beam.jpg": "files/f901c6adbb.jpg", "./assets/parents/mother.png": "files/dd15d07f88.webp", "./assets/parents/father.png": "files/eba82fb322.webp", "./assets/parents/juri.png": "files/bddf4a09f3.webp", "./assets/pages/energy-track-02.jpg": "files/3a77b3bacc.webp", "./assets/pages/energy-track-38.jpg": "files/9152e094a3.webp", "./assets/pages/energy-track-43.jpg": "files/12a278a4d4.webp", "./assets/pages/lithium-10.jpg": "files/f29f646be8.webp", "./assets/pages/energy-track-28.jpg": "files/9df1b050cd.webp", "./assets/pages/lithium-06.jpg": "files/c1cd27eef7.webp", "./assets/pages/energy-track-14.jpg": "files/184adb57b5.webp", "./assets/pages/ion-beam-02.jpg": "files/42bf8e56ae.webp", "./assets/pages/lithium-08.jpg": "files/28395fc13f.webp", "./assets/pages/energy-track-10.jpg": "files/c39181201a.webp", "./assets/pages/energy-track-13.jpg": "files/b151d25eea.webp", "./assets/pages/ion-beam-05.jpg": "files/6af7ea027d.webp", "./assets/pages/energy-track-41.jpg": "files/c778c08e01.webp", "./assets/pages/impact-lab-01.jpg": "files/f0477a4198.webp", "./assets/pages/lithium-01.jpg": "files/c1599f5f39.jpg", "./assets/pages/impact-lab-08.jpg": "files/28b2b02c71.webp", "./assets/pages/energy-track-05.jpg": "files/0409d6949d.webp", "./assets/pages/lithium-02.jpg": "files/5d1db5b7cd.webp", "./assets/pages/impact-lab-10.jpg": "files/fd756110f9.webp", "./assets/pages/ion-beam-06.jpg": "files/f99f2d9810.webp", "./assets/pages/energy-track-06.jpg": "files/8abd372d53.webp", "./assets/pages/romania-poster-1.jpg": "files/81b27220c3.webp", "./assets/pages/energy-track-08.jpg": "files/dc20e8f7e4.webp", "./assets/pages/energy-track-07.jpg": "files/bef30870d0.webp", "./assets/pages/energy-track-22.jpg": "files/69d0381906.webp", "./assets/pages/energy-track-20.jpg": "files/e7d09a14c4.webp", "./assets/pages/impact-lab-03.jpg": "files/6390ab2703.webp", "./assets/pages/impact-lab-09.jpg": "files/1d53670fb0.webp", "./assets/pages/energy-track-29.jpg": "files/0f76b1c146.webp", "./assets/pages/energy-track-15.jpg": "files/b32972e317.webp", "./assets/pages/energy-track-34.jpg": "files/c7aa0e21e0.jpg", "./assets/pages/ion-beam-13.jpg": "files/937604912a.webp", "./assets/pages/ion-beam-04.jpg": "files/bf73632dff.webp", "./assets/pages/energy-track-35.jpg": "files/465024339b.webp", "./assets/pages/energy-track-17.jpg": "files/92b54c52dc.webp", "./assets/pages/energy-track-18.jpg": "files/456a181e5e.webp", "./assets/pages/ion-beam-11.jpg": "files/3541cfb71d.webp", "./assets/pages/ion-beam-12.jpg": "files/efef144c79.webp", "./assets/pages/ion-beam-09.jpg": "files/4066028e8f.jpg", "./assets/pages/energy-track-19.jpg": "files/1ef22f815b.webp", "./assets/pages/energy-track-26.jpg": "files/5cee41116b.webp", "./assets/pages/energy-track-04.jpg": "files/fc57c611bd.webp", "./assets/pages/energy-track-45.jpg": "files/b1b1f79c2c.webp", "./assets/pages/energy-track-21.jpg": "files/80046f4397.webp", "./assets/pages/energy-track-25.jpg": "files/2830193ba4.webp", "./assets/pages/lithium-07.jpg": "files/9dd2926b61.jpg", "./assets/pages/ion-beam-03.jpg": "files/5a9acfe471.webp", "./assets/pages/energy-track-33.jpg": "files/5730dc7ff5.webp", "./assets/pages/ion-beam-08.jpg": "files/2254eebd82.webp", "./assets/pages/energy-track-46.jpg": "files/914aa7848d.webp", "./assets/pages/energy-track-30.jpg": "files/b208685b72.webp", "./assets/pages/impact-lab-05.jpg": "files/cdeeb1c490.webp", "./assets/pages/impact-lab-07.jpg": "files/e7344ae887.webp", "./assets/pages/energy-track-36.jpg": "files/7242f5f5b4.webp", "./assets/pages/impact-lab-04.jpg": "files/1869da6247.webp", "./assets/pages/energy-track-03.jpg": "files/a0ea7a0f5d.webp", "./assets/pages/energy-track-27.jpg": "files/70b8895652.webp", "./assets/pages/energy-track-01.jpg": "files/4c135e56dd.webp", "./assets/pages/lithium-03.jpg": "files/2f5391e959.webp", "./assets/pages/energy-track-16.jpg": "files/6e181d9fe2.webp", "./assets/pages/lithium-05.jpg": "files/c4c510bab9.webp", "./assets/pages/energy-track-11.jpg": "files/3884b2697d.webp", "./assets/pages/impact-lab-06.jpg": "files/65f9ae387c.webp", "./assets/pages/lithium-09.jpg": "files/1d7b97fc7c.webp", "./assets/pages/energy-track-32.jpg": "files/9743439786.webp", "./assets/pages/energy-track-37.jpg": "files/da73c2bc1e.webp", "./assets/pages/ion-beam-01.jpg": "files/b9987d57b6.jpg", "./assets/pages/impact-lab-02.jpg": "files/6353147430.webp", "./assets/pages/ion-beam-07.jpg": "files/8b1773b49d.webp", "./assets/pages/energy-track-31.jpg": "files/16e98efc45.webp", "./assets/pages/ion-beam-10.jpg": "files/1f09d9c47e.webp", "./assets/pages/lithium-04.jpg": "files/7934a22118.webp", "./assets/pages/energy-track-42.jpg": "files/eb5996602a.webp", "./assets/pages/energy-track-44.jpg": "files/bde5cacbc8.webp", "./assets/pages/energy-track-24.jpg": "files/3d889cb2cd.webp", "./assets/pages/energy-track-40.jpg": "files/d50a090dce.webp", "./assets/pages/energy-track-12.jpg": "files/0c1658d1b8.webp", "./assets/pages/energy-track-39.jpg": "files/57e6390cec.webp", "./assets/pages/energy-track-09.jpg": "files/1f7a920c8d.webp", "./assets/pages/energy-track-23.jpg": "files/8762263865.webp"}</script>
+<script>window.VIDEOS={ekhbariya:{src:"videos/4886061972.mp4",poster:"files/e2ca51074f.jpg"},ibdaa:{src:"videos/6210e5492c.mp4",poster:"files/c0d6d3ce6a.jpg"},romania:{src:"videos/36e89960dc.mp4",poster:"files/d22ef1ab33.jpg"}};</script>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+const {motion,useScroll,useTransform,useSpring,useReducedMotion,MotionConfig}=window.Motion;
+let LANG='en';
+const AR={"I am a Computer Science student at Imam Abdulrahman Bin Faisal University, with a focus on computer vision, artificial intelligence and robotics.": "أنا طالبة علوم حاسب في جامعة الإمام عبدالرحمن بن فيصل، وأركز على الرؤية الحاسوبية والذكاء الاصطناعي والروبوتكس.", "Computer science, to me, is a way to study a problem, model it and test the answer. It starts with good data and a clear question, and moves through algorithms, training and careful evaluation.": "أرى علوم الحاسب منهجًا لدراسة المشكلة ونمذجتها واختبار حلها؛ يبدأ ببيانات جيدة وسؤال واضح، ثم يمر بالخوارزميات والتدريب والتقييم الدقيق.", "In computer vision, I am interested in how a machine turns pixels into meaning: recognising patterns, classifying images and supporting decisions. In artificial intelligence, I care about models that are accurate, explainable and useful in real settings.": "في الرؤية الحاسوبية يهمني كيف تحوّل الآلة البكسلات إلى معنى: تتعرف على الأنماط، وتصنّف الصور، وتدعم القرار. وفي الذكاء الاصطناعي أهتم بالنماذج الدقيقة والقابلة للتفسير والنافعة في الواقع.", "Robotics brings these together, where perception, decision and movement have to work as one system. My goal is to keep building technology that moves from the research idea to a working prototype that serves people.": "أما الروبوتكس فيجمع ذلك كله، إذ يعمل الإدراك والقرار والحركة كنظام واحد. وهدفي أن أواصل بناء تقنيات تنتقل من الفكرة البحثية إلى نموذج أولي يعمل ويخدم الناس.", "Juri Altuwaijiri": "جوري التويجري", "Certificate of Attendance – Hamadohri International School, University of Osaka": "شهادة حضور: مدرسة هامادوري الدولية، جامعة أوساكا", "Environmental radiation measurements school with IEEE NPSS. Fukushima, Japan, 19–24 July 2026.": "مدرسة قياسات الإشعاع البيئي بالتعاون مع IEEE NPSS. فوكوشيما، اليابان، 19–24 يوليو 2026.", "Home": "الرئيسية", "About": "نبذة", "Dedication": "الإهداء", "Archive": "الأرشيف", "WELCOME TO": "أهلًا بكم", "MY WORLD": "في عالمي", "Juri": "جوري", "Scroll to enter": "مرّر للدخول", "Planet Earth": "كوكب الأرض", "Computer Vision · AI · Robotics": "الرؤية الحاسوبية · الذكاء الاصطناعي · الروبوتكس", "I am a Computer Science student at Imam Abdulrahman Bin Faisal University. I build projects in computer vision, artificial intelligence and robotics.": "أنا طالبة علوم حاسب في جامعة الإمام عبدالرحمن بن فيصل، ولدي مشاريع في الرؤية الحاسوبية والذكاء الاصطناعي والروبوتكس.", "See achievements": "استعرض الإنجازات", "Browse the records": "تصفّح السجلات", "Leave a message": "اترك رسالة", "Father": "أبي", "The first to push me forward. His strength taught me to keep climbing.": "أول من دفعني إلى الأمام، ومن قوته تعلّمت أن أواصل الصعود.", "Mother": "أمي", "Her prayers reached places before I did, and her support is with me at every step.": "سبقتني دعواتها إلى كل مكان، ودعمها معي في كل خطوة.", "Before Every Milestone, There Was My First Foundation": "قبل كل إنجاز، كان هناك أساسي الأول", "Behind every certificate, final and late night stood two people. This journey rests on their support.": "خلف كل شهادة ونهائي وليلة سهر يقف شخصان، وعلى دعمهما قامت هذه الرحلة.", "Media Spotlight": "في الإعلام", "Play: ": "تشغيل: ", "Al-Ekhbariya Interview": "مقابلة الإخبارية", "As aired on Al-Ekhbariya news channel.": "كما عُرض على قناة الإخبارية.", "Ibdaa Recognition": "تكريم إبداع", "A moment from the recognition ceremony.": "لحظة من حفل التكريم.", "Romania Recognition": "تكريم رومانيا", "Awards ceremony in Timișoara.": "حفل توزيع الجوائز في تيميشوارا.", "Open the Archive — Awards & Competitions": "افتح الأرشيف: الجوائز والمسابقات", "Open stamp: ": "فتح ختم: ", "Saudi Arabia": "المملكة العربية السعودية", "Austria · IAEA": "النمسا · الوكالة الذرية", "Japan": "اليابان", "Romania": "رومانيا", "Malaysia": "ماليزيا", "Poland": "بولندا", "South Korea": "كوريا الجنوبية", "Switzerland": "سويسرا", "Ibdaa: Central Exhibition 2024 and National Finalist 2025": "إبداع: المعرض المركزي 2024 والتصفيات النهائية الوطنية 2025", "IAEA Special Award (the agency is based in Vienna)": "الجائزة الخاصة من الوكالة الدولية للطاقة الذرية (مقرها فيينا)", "Cultural exchange: details to be added": "تبادل ثقافي: التفاصيل تُضاف لاحقًا", "X-ray AI poster, Timișoara exhibition. Participation details to be added.": "ملصق الذكاء الاصطناعي للأشعة السينية، معرض تيميشوارا. تفاصيل المشاركة تُضاف لاحقًا.", "Ion beam plan for ITEX’24. Participation details to be added.": "خطة حزم الأيونات لمعرض ITEX’24. تفاصيل المشاركة تُضاف لاحقًا.", "Photo to be added": "الصورة تُضاف لاحقًا", "Verification: no link added yet.": "التحقق: لم يُضف رابط بعد.", "Close": "إغلاق", "page": "صفحة", "Preview slot": "مكان المعاينة", "Records and projects": "السجلات والمشاريع", "Honors & Awards": "الجوائز والتكريمات", "Certificates": "الشهادات", "Recommendations": "التوصيات", "Memberships": "العضويات", "Projects": "المشاريع", "Grand award": "الجائزة الكبرى", "Gold / first place": "ذهبية / المركز الأول", "Silver medal": "ميدالية فضية", "Third place": "المركز الثالث", "Special award": "جائزة خاصة", "Excellence": "تميّز", "Appreciation": "تقدير", "Qualification": "تأهل", "Participation": "مشاركة", "Ambassador’s Mark: First Place": "وسام السفير: المركز الأول", "Numu for Research & Innovation": "نمو للبحث والابتكار", "Technical track.": "المسار التقني.", "Grand Award: Youngest Inventor": "الجائزة الكبرى: أصغر مخترعة", "Traian Vuia International Exhibition": "معرض ترايان فويا الدولي", "AI-based innovation among 400+ participants, including bachelor’s, master’s and PhD holders. First Saudi to attend this forum in person.": "ابتكار قائم على الذكاء الاصطناعي بين أكثر من 400 مشارك، من بينهم حملة البكالوريوس والماجستير والدكتوراه. أول سعودية تحضر هذا المحفل حضوريًا.", "Special Award": "جائزة خاصة", "Indian Innovators Association, via E-NNOVATE": "جمعية المبتكرين الهنود، عبر E-NNOVATE", "AI-based innovation.": "ابتكار قائم على الذكاء الاصطناعي.", "Gold Medal": "ميدالية ذهبية", "E-NNOVATE International Innovation and Invention Show": "معرض E-NNOVATE الدولي للابتكار والاختراع", "AI-based innovation, judged by international academic panels.": "ابتكار قائم على الذكاء الاصطناعي، حكّمته لجان أكاديمية دولية.", "Certificate of Appreciation: X-THON 4": "شهادة تقدير: X-THON 4", "Deanship of Student Affairs, University of Tabuk": "عمادة شؤون الطلاب، جامعة تبوك", "Active participation and an innovative idea, 27–30 April 2026.": "مشاركة فاعلة وفكرة مبتكرة، 27–30 أبريل 2026.", "Certificate of Appreciation: Madak 2": "شهادة تقدير: مداك 2", "Saudi Space Agency": "وكالة الفضاء السعودية", "Participation in the 2nd Madak Space Competition.": "المشاركة في مسابقة مداك الفضائية الثانية.", "Silver Medal": "ميدالية فضية", "Seoul International Invention Fair (SIIF)": "معرض سيول الدولي للاختراعات (SIIF)", "Among 600+ participants, including advanced degree holders.": "بين أكثر من 600 مشارك، من بينهم حملة الدرجات العليا.", "National Research Council of Thailand (NRCT), via SIIF": "المجلس الوطني للبحوث في تايلاند (NRCT)، عبر SIIF", "Granted within SIIF.": "مُنحت ضمن معرض SIIF.", "3rd Place: Maida Mohieddine Nazer Innovation Hackathon": "المركز الثالث: هاكاثون مائدة محي الدين ناظر للابتكار", "Dar Al-Hekma University": "جامعة دار الحكمة", "Co-developed a team project.": "شاركت في تطوير مشروع جماعي.", "AI-based innovation among 400+ international participants.": "ابتكار قائم على الذكاء الاصطناعي بين أكثر من 400 مشارك دولي.", "Certificate of Excellence": "شهادة تميّز", "INMA, International Exhibition, Bucharest": "INMA، المعرض الدولي، بوخارست", "Constantin Brâncuși University": "جامعة قسطنطين برانكوشي", "University of Agricultural Sciences and Veterinary Medicine": "جامعة العلوم الزراعية والطب البيطري", "Silver Medal: WYIE Category": "ميدالية فضية: فئة WYIE", "International Invention, Innovation & Technology Exhibition (ITEX)": "المعرض الدولي للاختراع والابتكار والتقنية (ITEX)", "Among 1,500+ participants, including advanced degree holders.": "بين أكثر من 1500 مشارك، من بينهم حملة الدرجات العليا.", "IAEA Special Award": "الجائزة الخاصة من الوكالة الدولية للطاقة الذرية", "International Atomic Energy Agency, at Ibdaa 2025": "الوكالة الدولية للطاقة الذرية، في إبداع 2025", "Ibdaa National Finalist": "التصفيات النهائية الوطنية لإبداع", "Ibdaa": "إبداع", "Beamline for Schools: Participation": "Beamline for Schools: مشاركة", "CERN": "سيرن", "Team “Nuclear Researchers”, representing Saudi Arabia, submitted an experimental proposal to the 11th edition.": "قدّم فريق «الباحثون النوويون»، ممثلًا للسعودية، مقترحًا تجريبيًا للنسخة الحادية عشرة.", "Ibdaa Central Exhibition": "المعرض المركزي لإبداع", "Bebras Mawhiba": "بيبراس موهبة", "Mawhiba": "موهبة", "Competition participation.": "مشاركة في المسابقة.", "2021": "2021", "2024": "2024", "2025": "2025", "2026": "2026", "Jun 2024": "يونيو 2024", "Feb 2025": "فبراير 2025", "May 2025": "مايو 2025", "Oct 2025": "أكتوبر 2025", "Nov 2025": "نوفمبر 2025", "Dec 2025": "ديسمبر 2025", "Apr 2026": "أبريل 2026", "May 2026": "مايو 2026", "Jun 2026": "يونيو 2026", "IBM Data Science": "علم البيانات من IBM", "Professional Certificate, 12 courses, Coursera, 11 December 2026.": "شهادة مهنية، 12 مقررًا، كورسيرا، 11 ديسمبر 2026.", "Aramco Consulting Championship 2026": "بطولة أرامكو للاستشارات 2026", "Certificate of participation, 15 December 2026, 8 CPD hours.": "شهادة مشاركة، 15 ديسمبر 2026، 8 ساعات تطوير مهني.", "Dr. Muath A. Alkadi": "د. معاذ القاضي", "Deputy Dean, Research and Innovation, University of Hafr Al Batin. 7 November 2026.": "وكيل عمادة البحث والابتكار، جامعة حفر الباطن. 7 نوفمبر 2026.", "Ms. Hadeel Aldakhel": "أ. هديل الدخيل", "Mawhiba Coordinator, Al-Rowad Schools. Letter in Arabic.": "منسقة موهبة، مدارس الرواد. الخطاب بالعربية.", "Dr. Eng. Nawaf Mohammed Al-Ghamdi": "د. م. نواف محمد الغامدي", "Chairman of the Board, Ulom for Research and Development. 22 October 2023.": "رئيس مجلس إدارة جمعية علوم للبحث والتطوير. 22 أكتوبر 2023.", "Mawhiba Community": "مجتمع موهبة", "Active member as of 16 December 2026.": "عضوة فاعلة حتى 16 ديسمبر 2026.", "CCSIT Student Council": "المجلس الطلابي لكلية علوم الحاسب", "Member, College of Computer Science and IT, Imam Abdulrahman Bin Faisal University.": "عضوة، كلية علوم الحاسب وتقنية المعلومات، جامعة الإمام عبدالرحمن بن فيصل.", "Research / Project on Nuclear & Particle Physics": "بحث / مشروع في الفيزياء النووية وفيزياء الجسيمات", "Research / Project on Lithium Bridge": "بحث / مشروع Lithium Bridge", "Poster / Research Entry": "ملصق / مشاركة بحثية", "Research / Project on Energy Track": "بحث / مشروع في مسار الطاقة", "Kashf Project": "مشروع كشف", "ITX Plan": "خطة ITX", "Description pending final verification.": "الوصف بانتظار التحقق النهائي.", "X-ray context. Description pending final verification.": "في سياق الأشعة السينية. الوصف بانتظار التحقق النهائي.", "Presented for the Misk Impact Lab. Description pending final verification.": "قُدّم لمختبر الأثر من مسك. الوصف بانتظار التحقق النهائي.", "Leave a Message": "اترك رسالة", "Contact me or add a tribute to the guestbook.": "تواصل معي أو أضف كلمة في سجل الزوار.", "Your name": "اسمك", "Role / country": "الصفة / الدولة", "Tribute note": "رسالتك", "Photo or badge (optional)": "صورة أو شارة (اختياري)", "Send message": "إرسال الرسالة", "Submitted messages preview here as Pending until approved.": "تظهر الرسائل المرسلة هنا بحالة «قيد المراجعة» حتى تُعتمد.", "Add your name and a note.": "اكتب اسمك ورسالتك.", "Sending…": "جارٍ الإرسال…", "Not emailed: no endpoint set": "لم تُرسل بالبريد: خدمة الإرسال غير مفعّلة", "Email notification requested": "طُلب إشعار بالبريد", "Could not send. Please try again.": "تعذّر الإرسال. حاول مرة أخرى.", "Approved": "معتمدة", "Pending": "قيد المراجعة", "Return to pending": "إعادة للمراجعة", "Preview as approved": "معاينة كمعتمدة", "Juri Altuwaijri": "جوري الطويجري"};
+const t=s=>LANG==='ar'&&AR[s]||s;
+const NAV=[['home','Home'],['about','About'],['dedication','Dedication'],['showcase','Archive']];
+const spring={type:'spring',stiffness:380,damping:28};
+const jump=id=>document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
+function Nav(){
+  const [on,setOn]=useState(0),[look,setLook]=useState(0);
+  useEffect(()=>{const f=()=>{let n=0;NAV.forEach(([id],i)=>{if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.5)n=i});setOn(n)};f();addEventListener('scroll',f,{passive:true});return()=>removeEventListener('scroll',f)},[]);
+  return <nav className="fixed z-50 left-1/2 -translate-x-1/2 w-[min(520px,94vw)] rounded-full bg-slate-950/80 backdrop-blur border border-white/15 p-1.5 shadow-2xl" style={{top:'calc(36px + env(safe-area-inset-top,0px))'}}>
+    <div dir="ltr" className="relative grid grid-cols-4" onMouseLeave={()=>setLook(0)}>
+      <motion.div className="absolute inset-y-0 left-0 w-1/4 pointer-events-none" initial={false} animate={{x:`${(LANG==='ar'?3-on:on)*100}%`}} transition={spring}>
+        <div className="h-full rounded-full bg-[#2563EB] shadow-[0_0_24px_#2563EB]"/>
+        <span aria-hidden="true" className="absolute -top-[30px] left-1/2 -translate-x-1/2 grid place-items-center w-9 h-9 rounded-full bg-white text-[#0f172a] border-2 border-[#2563EB] text-xs font-bold tracking-wide">JA</span>
+      </motion.div>
+      {(LANG==='ar'?[...NAV.entries()].reverse():[...NAV.entries()]).map(([i,[id,l]])=><button key={id} onClick={()=>jump(id)} onMouseEnter={()=>setLook(Math.sign(i-on))} className="relative py-2 text-[11px] sm:text-sm font-semibold text-white" aria-current={on===i||undefined}>{t(l)}</button>)}
+    </div>
+  </nav>;
+}
+
+/* TODO(asset): Earth is embedded so it always loads. To swap, set EARTH="./assets/earth.jpg" after replacing that file. */
+const EARTH="files/333f6dc9b6.jpg";
+const rnd=n=>{const x=Math.sin(n*91.7)*43758.5;return x-Math.floor(x)};
+const BRANCHES=[[[0,330],[150,300],[330,390]],[[0,450],[210,390],[420,520]],[[0,180],[90,230],[150,370]]];
+function Foliage(){
+  return <svg viewBox="0 0 500 600" preserveAspectRatio="xMinYMax meet" className="w-full h-full">
+    <path d="M-20 600V60Q50 250 40 600Z" fill="#010a07"/>
+    {BRANCHES.map(([a,b,c],k)=><g key={k}><path d={`M${a}Q${b} ${c}`} stroke="#010a07" strokeWidth="13" fill="none"/>
+      {Array.from({length:70},(_,i)=>{const t=rnd(i+k*80),q=j=>(1-t)**2*a[j]+2*t*(1-t)*b[j]+t*t*c[j],x=q(0)+(rnd(i*3+k)-.5)*75,y=q(1)+(rnd(i*7+k)-.5)*75;
+        return <ellipse key={i} cx={x} cy={y} rx="25" ry="9" fill={['#010a07','#052016','#0b3323'][i%3]} transform={`rotate(${rnd(i*11)*180} ${x} ${y})`}/>})}</g>)}
+    <path d="M0 600V430l45 60 20-40 40 75 35-35 30 60 70-10 90 60Z" fill="#010805"/>
+  </svg>;
+}
+function TechEarth({scale}){
+  const C='#67e8f9';
+  const trace=['M-50 -8H-72L-84 -24H-118','M-48 18H-70L-80 30H-126','M-38 34L-58 56H-96','M50 -14H74L86 -32H122','M49 12H78L90 24H128','M36 36L58 60H98'];
+  return <motion.div style={{scale,width:'min(58vw,36vh)',height:'min(58vw,36vh)'}} className="relative">
+    <img src={EARTH} alt={t('Planet Earth')} className="w-full h-full rounded-full" style={{filter:'saturate(.75) hue-rotate(-8deg) brightness(.85) contrast(1.15)',boxShadow:'0 0 18px 4px #22d3eecc,0 0 70px 24px #2563eb77,0 0 150px 60px #2563eb33'}}/>
+    <svg viewBox="-50 -50 100 100" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
+      <defs><clipPath id="globe"><circle r="50"/></clipPath><pattern id="px" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke={C} strokeOpacity=".28" strokeWidth=".25"/></pattern></defs>
+      <g clipPath="url(#globe)" fill="none" stroke={C}>
+        <rect x="-50" y="-50" width="100" height="100" fill="url(#px)" stroke="none"/>
+        {[12,27,41].map(r=><ellipse key={r} rx={r} ry="50" strokeWidth=".35" strokeOpacity=".65"/>)}
+        {[-30,-15,0,15,30].map(y=><ellipse key={y} cy={y} rx={Math.sqrt(2500-y*y)} ry="4" strokeWidth=".3" strokeOpacity=".5"/>)}
+        {['M-34 -22H-18L-8 -12H6','M-28 24H-12L-4 14V2','M30 -28H20L10 -18V-6H22','M34 20H18L12 30H-2','M6 -12L14 -4H36'].map((d,i)=><g key={d}><path d={d} strokeWidth=".8"/><path d={d} className="flow" strokeWidth="1.3" stroke="#fff"/></g>)}
+        {[[-34,-22],[6,-12],[-28,24],[-4,2],[30,-28],[22,-6],[34,20],[-2,30],[36,-4]].map(([x,y])=><circle key={x+','+y} cx={x} cy={y} r="1.6" fill="#0b1b34" strokeWidth=".7"/>)}
+      </g>
+      <g fill="none" stroke={C}>
+        <circle r="50" strokeWidth=".6"/>
+        <circle className="spin" r="56" strokeWidth="2.4" strokeOpacity=".55" strokeDasharray="1 3.4"/>
+        {trace.map(d=><g key={d}><path d={d} strokeWidth=".6" strokeOpacity=".7"/><path d={d} className="flow" strokeWidth="1.1" stroke="#fff"/></g>)}
+        {[[-118,-24],[-126,30],[-96,56],[122,-32],[128,24],[98,60]].map(([x,y])=><rect key={x+','+y} x={x-2.2} y={y-2.2} width="4.4" height="4.4" fill="#0b1b34" strokeWidth=".8"/>)}
+      </g>
+      <g fill={C} fontSize="4" fontFamily="monospace" opacity=".85"><text x="-118" y="-28">&lt;AI/&gt;</text><text x="100" y="-36">010110</text><text x="-126" y="42">101001</text><text x="108" y="32">{'{ CV }'}</text></g>
+    </svg>
+  </motion.div>;
+}
+function Hero(){
+  const ref=useRef(),still=useReducedMotion();
+  const {scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});
+  const live=useSpring(scrollYProgress,{stiffness:90,damping:24}),done=useSpring(1),p=still?done:live;
+  const L=useTransform(p,[0,.9],['0%','-28%']),R=useTransform(p,[0,.9],['0%','28%']);
+  const es=useTransform(p,[0,1],[1,1.1]),ty=useTransform(p,[0,.8],['36vh','0vh']),to=useTransform(p,[.1,.45],[0,1]),intro=useTransform(p,[0,.18],[1,0]);
+  return <section id="home" ref={ref} className={still?'h-screen relative':'h-[230vh] relative'}>
+    <div className="sticky top-0 h-screen overflow-hidden" style={{background:'linear-gradient(#01030a 0%,#061026 45%,#10305c 80%,#1d4f86 100%)'}}>
+      <svg className="absolute inset-0 w-full h-full" aria-hidden="true">{Array.from({length:150},(_,i)=><circle key={i} cx={rnd(i)*100+'%'} cy={rnd(i+500)*85+'%'} r={rnd(i+900)*1.3+.3} fill="#fff" opacity={rnd(i+200)*.7+.2}/>)}</svg>
+      <motion.h1 style={{y:ty,opacity:to,textShadow:'0 8px 40px #000c',fontSize:'min(12vw,15vh)'}} className="absolute inset-x-0 top-[18vh] text-center font-bold text-white leading-[.9] tracking-tight">{t('WELCOME TO')}<br/>{t('MY WORLD')}</motion.h1>
+      <div className="absolute inset-x-0 top-[51vh] flex justify-center">
+        <TechEarth scale={es}/>
+      </div>
+      <motion.div style={{x:L}} className="absolute bottom-0 left-0 w-[55vw] h-[85vh] pointer-events-none"><Foliage/></motion.div>
+      <motion.div style={{x:R}} className="absolute bottom-0 right-0 w-[55vw] h-[85vh] pointer-events-none"><div className="w-full h-full -scale-x-100"><Foliage/></div></motion.div>
+      {!still&&<motion.div style={{opacity:intro}} className="absolute inset-x-0 top-[24vh] text-center text-white px-4 pointer-events-none"><h2 className="text-3xl sm:text-5xl font-bold">{t('Juri Altuwaijiri')}</h2></motion.div>}
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080B12] pointer-events-none"/>
+    </div>
+  </section>;
+}
+
+const Topo=({color='#3b82f6',o=.2})=><svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g className="topo" fill="none" stroke={color} strokeOpacity={o}>{[[120,180],[880,620]].map(([x,y],k)=>Array.from({length:9},(_,i)=>{const r=40+i*42;return <path key={k+'-'+i} d={`M${x-r} ${y}C${x-r} ${y-r*1.1} ${x+r*.3} ${y-r*.55} ${x+r} ${y-r*.2}S${x+r*.4} ${y+r*1.15} ${x-r*.2} ${y+r*.7}S${x-r} ${y+r*.6} ${x-r} ${y}`}/>}))}</g>
+</svg>;
+
+const Person=({tone='#93c5fd',hair})=><svg viewBox="0 0 200 250" className="w-full h-full" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {hair&&<path d="M55 190Q40 55 100 55T145 190Z" fill={tone} opacity=".55"/>}
+  <circle cx="100" cy="108" r="36" fill={tone}/><path d="M28 250Q35 160 100 158T172 250Z" fill={tone}/>
+  <path d="M63 103Q62 62 103 66T138 108Q110 100 102 82Q90 103 63 103Z" fill="#1e293b"/>
+</svg>;
+
+/* Arched frame filled edge to edge by the photo. pos sets which part stays in view. */
+const Arch=({photo,alt,w,h,radius,tone,glow,pos='50% 50%'})=>
+  <div style={{width:`min(${w}px,100%)`,aspectRatio:`${w}/${h}`,margin:'0 auto',overflow:'hidden',borderRadius:radius,border:'2px solid '+tone,boxShadow:'0 0 70px '+glow,boxSizing:'border-box'}}>
+    <img src={(window.ASSETS||{})[photo]||photo} alt={alt} style={{display:'block',width:'100%',height:'100%',maxWidth:'none',objectFit:'cover',objectPosition:pos}}/>
+  </div>;
+const Parent=({who,line,tone,glow,photo,cls})=><figure dir={LANG==='ar'?'rtl':'ltr'} className={'text-center '+cls}>
+  <Arch photo={photo} alt={who} w={240} h={305} radius="999px 999px 16px 16px" tone={tone} glow={glow}/>
+  <figcaption className="mt-4 text-slate-300"><b className="block text-white text-lg">{who}</b>{line}</figcaption>
+</figure>;
+
+function Dedication(){
+  return <section id="dedication" className="relative overflow-hidden bg-[#080B12] px-5 py-28 min-h-screen flex items-center">
+    <Topo/>
+    <motion.div initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} dir="ltr" className="relative max-w-5xl mx-auto grid md:grid-cols-[1fr_1.4fr_1fr] gap-10 items-center">
+      <Parent cls="order-2 md:order-1" who={t('Father')} line={t('The first to push me forward. His strength taught me to keep climbing.')} tone="#93c5fd" glow="#2563eb66" photo="./assets/parents/father.png"/>
+      <div dir={LANG==='ar'?'rtl':'ltr'} className="order-1 md:order-2 text-center"><h2 className="text-3xl lg:text-5xl font-bold text-white leading-tight" style={{textShadow:'0 0 40px #60a5fa88'}}>{t('Before Every Milestone, There Was My First Foundation')}</h2><p className="mt-6 text-slate-300 leading-relaxed">{t('Behind every certificate, final and late night stood two people. This journey rests on their support.')}</p></div>
+      <Parent cls="order-3" who={t('Mother')} line={t('Her prayers reached places before I did, and her support is with me at every step.')} tone="#fcd68a" glow="#f59e0b55" photo="./assets/parents/mother.png"/>
+    </motion.div>
+  </section>;
+}
+
+const MEDIA=[
+  {id:'ekhbariya',t:'Al-Ekhbariya Interview',d:'As aired on Al-Ekhbariya news channel.'},
+  {id:'ibdaa',t:'Ibdaa Recognition',d:'A moment from the recognition ceremony.'},
+  {id:'romania',t:'Romania Recognition',d:'Awards ceremony in Timișoara.'}];
+const Play=({cls})=><span aria-hidden="true" className={'grid place-items-center rounded-full bg-[#2563EB] text-white shadow-[0_0_30px_#2563eb] '+cls}><svg viewBox="0 0 24 24" className="w-1/2 h-1/2 ml-[6%]" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>;
+function Spotlight(){
+  const [id,setId]=useState('ekhbariya'),[on,setOn]=useState(false),ref=useRef();
+  const m=MEDIA.find(x=>x.id===id),v=window.VIDEOS[id];
+  useEffect(()=>{if(!on)return;const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting&&ref.current&&!document.fullscreenElement)ref.current.pause()});o.observe(ref.current);return()=>o.disconnect()},[on,id]);
+  return <section id="media" className="relative overflow-hidden bg-[#080B12] text-slate-300 px-5 py-24">
+    <div className="relative max-w-6xl mx-auto">
+      <h2 className="text-center text-3xl sm:text-4xl font-bold text-white mb-10">{t('Media Spotlight')}</h2>
+      <div className="grid lg:grid-cols-[2.2fr_1fr] gap-6 items-start">
+        <figure>
+          <div className="relative aspect-video rounded-3xl overflow-hidden bg-black border border-blue-400/30 shadow-[0_0_60px_#2563eb44]">
+            {on?<video key={id} ref={ref} src={v.src} poster={v.poster} controls autoPlay playsInline controlsList="nodownload" onContextMenu={e=>e.preventDefault()} className="w-full h-full object-contain"/>
+              :<button onClick={()=>setOn(true)} aria-label={t('Play: ')+t(m.t)} className="group block w-full h-full"><img src={v.poster} alt="" className="w-full h-full object-contain"/><span className="absolute inset-0 grid place-items-center"><Play cls="w-14 h-14 sm:w-20 sm:h-20 transition-transform group-hover:scale-110"/></span></button>}
+          </div>
+          <figcaption className="mt-4" aria-live="polite"><b className="block text-white text-xl">{t(m.t)}</b>{t(m.d)}</figcaption>
+        </figure>
+        <div className="grid grid-cols-2 lg:grid-cols-1 gap-4">{MEDIA.filter(x=>x.id!==id).map(x=><button key={x.id} onClick={()=>{setId(x.id);setOn(false)}} className="text-left rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 hover:border-blue-400">
+          <span className="relative block aspect-video bg-black"><img src={window.VIDEOS[x.id].poster} alt="" className="w-full h-full object-cover"/><span className="absolute inset-0 grid place-items-center"><Play cls="w-10 h-10"/></span></span>
+          <b className="block px-4 py-3 text-white text-sm">{t(x.t)}</b></button>)}</div>
+      </div>
+    </div>
+  </section>;
+}
+
+function Reveal(){
+  return <Arch photo="./assets/parents/juri.png" alt={t('Juri')} pos="50% 70%" w={336} h={420} radius="8rem 8rem 1.5rem 1.5rem" tone="#60a5fa99" glow="#2563eb55"/>;
+}
+
+function About(){
+  return <section id="about" className="relative overflow-hidden bg-[#080B12] text-slate-300 px-5 lg:px-10 py-28">
+    <Topo color="#22d3ee" o={.14}/>
+    <div className="relative grid lg:grid-cols-[360px_minmax(0,1fr)] gap-10 lg:gap-20 items-center text-center lg:text-start">
+      <div className="w-full"><Reveal/></div>
+      <div className="max-w-3xl mx-auto lg:mx-0"><h2 className="text-4xl sm:text-5xl font-bold text-white">{t('Juri Altuwaijiri')}</h2><p className="mt-3 text-xl text-blue-300">{t('Computer Vision · AI · Robotics')}</p>
+        <div className="mt-6 space-y-4 text-lg leading-relaxed"><p>{t("I am a Computer Science student at Imam Abdulrahman Bin Faisal University, with a focus on computer vision, artificial intelligence and robotics.")}</p><p>{t("Computer science, to me, is a way to study a problem, model it and test the answer. It starts with good data and a clear question, and moves through algorithms, training and careful evaluation.")}</p><p>{t("In computer vision, I am interested in how a machine turns pixels into meaning: recognising patterns, classifying images and supporting decisions. In artificial intelligence, I care about models that are accurate, explainable and useful in real settings.")}</p><p>{t("Robotics brings these together, where perception, decision and movement have to work as one system. My goal is to keep building technology that moves from the research idea to a working prototype that serves people.")}</p></div></div>
+    </div>
+  </section>;
+}
+
+/* ===== CONTENT: edit cards here. TODO(asset): swap files under ./assets/ ===== */
+const PAGES={"ion-beam": ["./assets/pages/ion-beam-01.jpg", "./assets/pages/ion-beam-02.jpg", "./assets/pages/ion-beam-03.jpg", "./assets/pages/ion-beam-04.jpg", "./assets/pages/ion-beam-05.jpg", "./assets/pages/ion-beam-06.jpg", "./assets/pages/ion-beam-07.jpg", "./assets/pages/ion-beam-08.jpg", "./assets/pages/ion-beam-09.jpg", "./assets/pages/ion-beam-10.jpg", "./assets/pages/ion-beam-11.jpg", "./assets/pages/ion-beam-12.jpg", "./assets/pages/ion-beam-13.jpg"], "lithium": ["./assets/pages/lithium-01.jpg", "./assets/pages/lithium-02.jpg", "./assets/pages/lithium-03.jpg", "./assets/pages/lithium-04.jpg", "./assets/pages/lithium-05.jpg", "./assets/pages/lithium-06.jpg", "./assets/pages/lithium-07.jpg", "./assets/pages/lithium-08.jpg", "./assets/pages/lithium-09.jpg", "./assets/pages/lithium-10.jpg"], "romania-poster": ["./assets/pages/romania-poster-1.jpg"], "energy-track": ["./assets/pages/energy-track-01.jpg", "./assets/pages/energy-track-02.jpg", "./assets/pages/energy-track-03.jpg", "./assets/pages/energy-track-04.jpg", "./assets/pages/energy-track-05.jpg", "./assets/pages/energy-track-06.jpg", "./assets/pages/energy-track-07.jpg", "./assets/pages/energy-track-08.jpg", "./assets/pages/energy-track-09.jpg", "./assets/pages/energy-track-10.jpg", "./assets/pages/energy-track-11.jpg", "./assets/pages/energy-track-12.jpg", "./assets/pages/energy-track-13.jpg", "./assets/pages/energy-track-14.jpg", "./assets/pages/energy-track-15.jpg", "./assets/pages/energy-track-16.jpg", "./assets/pages/energy-track-17.jpg", "./assets/pages/energy-track-18.jpg", "./assets/pages/energy-track-19.jpg", "./assets/pages/energy-track-20.jpg", "./assets/pages/energy-track-21.jpg", "./assets/pages/energy-track-22.jpg", "./assets/pages/energy-track-23.jpg", "./assets/pages/energy-track-24.jpg", "./assets/pages/energy-track-25.jpg", "./assets/pages/energy-track-26.jpg", "./assets/pages/energy-track-27.jpg", "./assets/pages/energy-track-28.jpg", "./assets/pages/energy-track-29.jpg", "./assets/pages/energy-track-30.jpg", "./assets/pages/energy-track-31.jpg", "./assets/pages/energy-track-32.jpg", "./assets/pages/energy-track-33.jpg", "./assets/pages/energy-track-34.jpg", "./assets/pages/energy-track-35.jpg", "./assets/pages/energy-track-36.jpg", "./assets/pages/energy-track-37.jpg", "./assets/pages/energy-track-38.jpg", "./assets/pages/energy-track-39.jpg", "./assets/pages/energy-track-40.jpg", "./assets/pages/energy-track-41.jpg", "./assets/pages/energy-track-42.jpg", "./assets/pages/energy-track-43.jpg", "./assets/pages/energy-track-44.jpg", "./assets/pages/energy-track-45.jpg", "./assets/pages/energy-track-46.jpg"], "impact-lab": ["./assets/pages/impact-lab-01.jpg", "./assets/pages/impact-lab-02.jpg", "./assets/pages/impact-lab-03.jpg", "./assets/pages/impact-lab-04.jpg", "./assets/pages/impact-lab-05.jpg", "./assets/pages/impact-lab-06.jpg", "./assets/pages/impact-lab-07.jpg", "./assets/pages/impact-lab-08.jpg", "./assets/pages/impact-lab-09.jpg", "./assets/pages/impact-lab-10.jpg"], };
+const C=n=>'./assets/certificates/'+n+'.jpg';
+const card=(t,d,img,file,pages)=>({t,d,img,file,pages:pages||(img?[img]:null)});
+const cert=(t,d,n)=>card(t,d,C(n),n+'.jpg');
+const doc=(t,d,slug)=>card(t,d,`./assets/previews/${slug}.jpg`,slug,PAGES[slug]);
+const honor=(t,type,icon)=>({t,type,icon});
+const WAIT='Description pending final verification.';
+const ITEMS={
+ /* TODO: confirm proof for both Ibdaa entries */
+ 'Honors & Awards':[
+ {
+  "t": "Ambassador’s Mark: First Place",
+  "type": "gold",
+  "cc": "SA",
+  "date": "2026",
+  "by": "Numu for Research & Innovation",
+  "note": "Technical track."
+ },
+ {
+  "t": "Grand Award: Youngest Inventor",
+  "type": "grand",
+  "cc": "RO",
+  "date": "Jun 2026",
+  "by": "Traian Vuia International Exhibition",
+  "note": "AI-based innovation among 400+ participants, including bachelor’s, master’s and PhD holders. First Saudi to attend this forum in person."
+ },
+ {
+  "t": "Special Award",
+  "type": "special",
+  "cc": "PL",
+  "date": "May 2026",
+  "by": "Indian Innovators Association, via E-NNOVATE",
+  "note": "AI-based innovation."
+ },
+ {
+  "t": "Gold Medal",
+  "type": "gold",
+  "cc": "PL",
+  "date": "May 2026",
+  "by": "E-NNOVATE International Innovation and Invention Show",
+  "note": "AI-based innovation, judged by international academic panels."
+ },
+ {
+  "t": "Certificate of Appreciation: X-THON 4",
+  "type": "appreciation",
+  "cc": "SA",
+  "date": "Apr 2026",
+  "by": "Deanship of Student Affairs, University of Tabuk",
+  "note": "Active participation and an innovative idea, 27–30 April 2026."
+ },
+ {
+  "t": "Certificate of Appreciation: Madak 2",
+  "type": "appreciation",
+  "cc": "SA",
+  "date": "Apr 2026",
+  "by": "Saudi Space Agency",
+  "note": "Participation in the 2nd Madak Space Competition."
+ },
+ {
+  "t": "Silver Medal",
+  "type": "silver",
+  "cc": "KR",
+  "date": "Dec 2025",
+  "by": "Seoul International Invention Fair (SIIF)",
+  "note": "Among 600+ participants, including advanced degree holders."
+ },
+ {
+  "t": "Special Award",
+  "type": "special",
+  "cc": "KR",
+  "date": "Dec 2025",
+  "by": "National Research Council of Thailand (NRCT), via SIIF",
+  "note": "Granted within SIIF."
+ },
+ {
+  "t": "3rd Place: Maida Mohieddine Nazer Innovation Hackathon",
+  "type": "bronze",
+  "cc": "SA",
+  "date": "Nov 2025",
+  "by": "Dar Al-Hekma University",
+  "note": "Co-developed a team project."
+ },
+ {
+  "t": "Gold Medal",
+  "type": "gold",
+  "cc": "RO",
+  "date": "Oct 2025",
+  "by": "Traian Vuia International Exhibition",
+  "note": "AI-based innovation among 400+ international participants."
+ },
+ {
+  "t": "Certificate of Excellence",
+  "type": "excellence",
+  "cc": "RO",
+  "date": "Oct 2025",
+  "by": "DFR System SRL",
+  "note": "AI-based innovation."
+ },
+ {
+  "t": "Special Award",
+  "type": "special",
+  "cc": "RO",
+  "date": "Oct 2025",
+  "by": "INMA, International Exhibition, Bucharest",
+  "note": ""
+ },
+ {
+  "t": "Special Award",
+  "type": "special",
+  "cc": "RO",
+  "date": "Oct 2025",
+  "by": "Constantin Brâncuși University",
+  "note": "AI-based innovation."
+ },
+ {
+  "t": "Special Award",
+  "type": "special",
+  "cc": "RO",
+  "date": "Oct 2025",
+  "by": "University of Agricultural Sciences and Veterinary Medicine",
+  "note": "AI-based innovation."
+ },
+ {
+  "t": "Silver Medal: WYIE Category",
+  "type": "silver",
+  "cc": "MY",
+  "date": "May 2025",
+  "by": "International Invention, Innovation & Technology Exhibition (ITEX)",
+  "note": "Among 1,500+ participants, including advanced degree holders."
+ },
+ {
+  "t": "IAEA Special Award",
+  "type": "special",
+  "cc": "SA",
+  "date": "Feb 2025",
+  "by": "International Atomic Energy Agency, at Ibdaa 2025",
+  "note": ""
+ },
+ {
+  "t": "Ibdaa National Finalist",
+  "type": "finalist",
+  "cc": "SA",
+  "date": "2025",
+  "by": "Ibdaa",
+  "note": ""
+ },
+ {
+  "t": "Beamline for Schools: Participation",
+  "type": "participation",
+  "cc": "CH",
+  "date": "Jun 2024",
+  "by": "CERN",
+  "note": "Team “Nuclear Researchers”, representing Saudi Arabia, submitted an experimental proposal to the 11th edition."
+ },
+ {
+  "t": "Silver Medal: WYIE Category",
+  "type": "silver",
+  "cc": "MY",
+  "date": "2024",
+  "by": "International Invention, Innovation & Technology Exhibition (ITEX)",
+  "note": "Among 1,500+ participants, including advanced degree holders."
+ },
+ {
+  "t": "Ibdaa Central Exhibition",
+  "type": "finalist",
+  "cc": "SA",
+  "date": "2024",
+  "by": "Ibdaa",
+  "note": ""
+ },
+ {
+  "t": "Bebras Mawhiba",
+  "type": "participation",
+  "cc": "SA",
+  "date": "2021",
+  "by": "Mawhiba",
+  "note": "Competition participation."
+ }
+],
+ Certificates:[
+  cert('Certificate of Attendance – Hamadohri International School, University of Osaka','Environmental radiation measurements school with IEEE NPSS. Fukushima, Japan, 19–24 July 2026.','osaka-hamadohri-2026'),
+  cert('IBM Data Science','Professional Certificate, 12 courses, Coursera, 11 December 2026.','ibm-data-science'),
+  cert('Aramco Consulting Championship 2026','Certificate of participation, 15 December 2026, 8 CPD hours.','consulting-championship-2026')],
+ Recommendations:[
+  cert('Dr. Muath A. Alkadi','Deputy Dean, Research and Innovation, University of Hafr Al Batin. 7 November 2026.','recommendation-alkadi'),
+  cert('Ms. Hadeel Aldakhel','Mawhiba Coordinator, Al-Rowad Schools. Letter in Arabic.','recommendation-aldakhel'),
+  cert('Dr. Eng. Nawaf Mohammed Al-Ghamdi','Chairman of the Board, Ulom for Research and Development. 22 October 2023.','ulom-research-letter-2023')],
+ Memberships:[
+  cert('Mawhiba Community','Active member as of 16 December 2026.','mawhiba-membership'),
+  cert('CCSIT Student Council','Member, College of Computer Science and IT, Imam Abdulrahman Bin Faisal University.','ccsit-student-council')],
+ Projects:[
+  /* TODO: verify exact title/scope */
+  doc('Research / Project on Nuclear & Particle Physics',WAIT,'ion-beam'),
+  /* TODO: verify exact title/scope */
+  doc('Research / Project on Lithium Bridge',WAIT,'lithium'),
+  /* TODO: verify exact title/scope */
+  doc('Poster / Research Entry','X-ray context. '+WAIT,'romania-poster'),
+  /* TODO: verify exact title/scope */
+  doc('Research / Project on Energy Track',WAIT,'energy-track'),
+  /* TODO: verify exact title/scope */
+  doc('Kashf Project','Presented for the Misk Impact Lab. '+WAIT,'impact-lab')]};
+const CATS=Object.keys(ITEMS);
+const FILES=window.ASSETS||{};
+
+const Icon=({kind,cls})=><svg viewBox="0 0 24 24" aria-hidden="true" className={cls} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={kind==='trophy'?'M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 20h8M9 18h6':'M8 3l3 7M16 3l-3 7M12 10a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM12 13.5v4'}/></svg>;
+function Shot({it,cls}){
+  const [bad,setBad]=useState(!it.img);
+  useEffect(()=>setBad(!it.img),[it.img]);
+  return bad?<div className={cls+' grid place-items-center text-center p-4 border-2 border-dashed border-slate-400 text-slate-500 text-sm break-all'}><span>{t('Preview slot')}<br/>{it.file}</span></div>
+    :<img src={FILES[it.img]||it.img} alt={t(it.t)} loading="lazy" onError={()=>setBad(true)} className={cls+' object-contain bg-slate-100'}/>;
+}
+const TYPES={grand:['Grand award','M4 18h16M4 18L3 7l5 4 4-7 4 7 5-4-1 11','text-fuchsia-700 border-fuchsia-600'],gold:['Gold / first place','medal','text-amber-600 border-amber-500'],silver:['Silver medal','medal','text-slate-500 border-slate-400'],bronze:['Third place','medal','text-orange-800 border-orange-700'],special:['Special award','M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z','text-blue-700 border-blue-600'],excellence:['Excellence','M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5','text-emerald-700 border-emerald-600'],appreciation:['Appreciation','M6 3h12v18l-6-4-6 4zM9 8h6M9 11h6','text-teal-700 border-teal-600'],finalist:['Qualification','M5 21V4h13l-3 4 3 4H5','text-indigo-700 border-indigo-600'],participation:['Participation','M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M17 14c3 0 4 3 4 6','text-slate-600 border-slate-400']};
+const LANDS={SA:['🇸🇦','Saudi Arabia'],RO:['🇷🇴','Romania'],PL:['🇵🇱','Poland'],KR:['🇰🇷','South Korea'],MY:['🇲🇾','Malaysia'],CH:['🇨🇭','Switzerland']};
+function Viewer({it,close}){
+  useEffect(()=>{const f=e=>e.key==='Escape'&&close();addEventListener('keydown',f);const o=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{removeEventListener('keydown',f);document.body.style.overflow=o}},[]);
+  return <div className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-3" onClick={close}>
+    <div role="dialog" aria-modal="true" aria-label={t(it.t)} onClick={e=>e.stopPropagation()} className="bg-white text-slate-900 rounded-2xl w-[min(860px,100%)] h-[92vh] flex flex-col overflow-hidden">
+      <div className="flex items-center gap-3 px-5 py-3 border-b border-slate-200"><h3 className="flex-1 font-bold text-lg">{t(it.t)}</h3><button autoFocus onClick={close} className="rounded-full bg-[#2563EB] text-white px-5 py-2">{t('Close')}</button></div>
+      <div tabIndex="0" className="flex-1 overflow-auto bg-slate-200 p-3 space-y-3">{it.pages.map((p,i)=><img key={p} src={FILES[p]||p} alt={t(it.t)+', '+t('page')+' '+(i+1)} loading="lazy" draggable="false" className="block mx-auto w-full h-auto bg-white shadow"/>)}</div>
+    </div></div>;
+}
+function Showcase({cat,pick}){
+  const [open,setOpen]=useState(null);
+  return <section id="showcase" className="relative overflow-hidden bg-[#F8FAFC] text-slate-900 px-5 pb-32 min-h-screen">
+    <svg viewBox="0 0 1000 90" preserveAspectRatio="none" className="relative block -mx-5 w-[calc(100%+40px)] max-w-none h-20" aria-hidden="true"><path d="M0 0H1000V35C780 100 620 0 410 45S120 80 0 40Z" fill="#080B12"/></svg>
+    <Topo color="#64748b" o={.14}/>
+    <div className="relative max-w-5xl mx-auto pt-12">
+      <h2 className="text-center text-4xl font-bold mb-8">{t('Records and projects')}</h2>
+      <div className="flex flex-wrap justify-center gap-1 bg-slate-950 rounded-3xl p-2 mb-10">{CATS.map(c=><button key={c} onClick={()=>pick(c)} aria-pressed={cat===c} className="relative px-4 py-2 text-sm font-semibold text-white">{cat===c&&<motion.i layoutId="f" transition={spring} className="absolute inset-0 rounded-full bg-[#2563EB]"/>}<span className="relative">{t(c)}</span></button>)}</div>
+      {cat==='Honors & Awards'
+        ?<ul className="grid md:grid-cols-2 gap-x-8 border-t border-slate-300">{ITEMS[cat].map(h=>{const [label,icon,tone]=TYPES[h.type],[flag,land]=LANDS[h.cc];return <li key={h.t+h.by+h.date} className="flex gap-4 py-5 border-b border-slate-300">
+          <span role="img" aria-label={t(label)} title={t(label)} className={'shrink-0 grid place-items-center w-12 h-12 rounded-full border '+tone}>{icon==='medal'?<Icon kind="medal" cls="w-6 h-6"/>:<svg viewBox="0 0 24 24" aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={icon}/></svg>}</span>
+          <div className="min-w-0"><h3 className="text-lg font-bold leading-snug">{t(h.t)}</h3><p className="text-sm text-slate-600">{t(h.by)}</p><p className="text-sm font-semibold mt-1"><span aria-hidden="true" className="me-1">{flag}</span>{t(land)}<span className="ms-3 font-normal text-slate-500">{t(h.date)}</span></p>{h.note&&<p className="text-sm text-slate-600 mt-1">{t(h.note)}</p>}</div>
+        </li>})}</ul>
+        :<div className="grid sm:grid-cols-2 gap-6">{ITEMS[cat].map(it=><motion.article key={cat+it.t} initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={spring} whileHover={{y:-8}} className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xl">
+        <button onClick={()=>setOpen(it)} className="block w-full h-full text-start"><Shot it={it} cls="w-full h-52"/><div className="p-5"><h3 className="text-xl font-bold">{t(it.t)}</h3><p className="text-slate-600 mt-1">{t(it.d)}</p></div></button>
+      </motion.article>)}</div>}
+    </div>
+    {open&&<Viewer it={open} close={()=>setOpen(null)}/>}
+  </section>;
+}
+
+/* TODO(email): fill in ONE provider. Until then nothing is sent.
+   formspree: url "https://formspree.io/f/YOUR_ID" (attachments may need a paid plan)
+   emailjs:   url "https://api.emailjs.com/api/v1.0/email/send" plus the three IDs (text only, no photo)
+   resend:    url of YOUR serverless function. Never put a Resend secret key in this file. */
+const MAIL={provider:'formsubmit',url:'https://formsubmit.co/ajax/juri4j8j@gmail.com',service_id:'',template_id:'',user_id:''};
+const ENDPOINT=MAIL.url;
+function mailRequest(v,file){
+  if(MAIL.provider==='formsubmit')return{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...v,_subject:'New portfolio message'})};
+  if(MAIL.provider==='emailjs'){const {service_id,template_id,user_id}=MAIL;return{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id,template_id,user_id,template_params:v})}}
+  const d=new FormData();Object.entries(v).forEach(([k,x])=>d.append(k,x));d.append('_subject','New portfolio message');if(file)d.append('photo',file);
+  return{method:'POST',body:d,headers:{Accept:'application/json'}};
+}
+function Contact(){
+  const empty={name:'',role:'',note:''};
+  const [v,setV]=useState(empty),[file,setFile]=useState(null),[err,setErr]=useState(''),[status,setStatus]=useState(''),[sent,setSent]=useState(0),[busy,setBusy]=useState(false);
+  const send=async()=>{
+    if(!v.name.trim()||!v.note.trim()){setErr('Add your name and a note.');return}
+    setErr('');setStatus('');setBusy(true);
+    if(ENDPOINT){try{
+      if(file){const d=new FormData();Object.entries(v).forEach(([k,x])=>d.append(k,x));d.append('_subject','New portfolio message');d.append('_captcha','false');d.append('attachment',file);
+        await fetch(ENDPOINT.replace('/ajax/','/'),{method:'POST',body:d,mode:'no-cors'})}
+      else{const r=await fetch(ENDPOINT,mailRequest(v,file)),j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0}
+      setStatus(LANG==='ar'?'انرسلت رسالتك، شكرًا لك.':'Your message was sent. Thank you.')}
+      catch{setErr('Could not send. Please try again.');setBusy(false);return}}
+    setV(empty);setFile(null);setSent(n=>n+1);setBusy(false);
+  };
+  const box="w-full rounded-xl bg-slate-900 border border-slate-600 text-white px-4 py-3";
+  return <section id="contact" className="relative overflow-hidden bg-[#080B12] text-slate-300 px-5 py-24">
+    <Topo o={.14}/>
+    <div className="relative max-w-xl mx-auto">
+      <div><h2 className="text-4xl font-bold text-white mb-2">{t('Leave a Message')}</h2><p className="mb-6">{t('Contact me or add a tribute to the guestbook.')}</p>
+        <p className="mb-4"><a dir="ltr" href="mailto:juri4j8j@gmail.com" className="inline-block text-blue-300 underline">juri4j8j@gmail.com</a></p>
+        <div className="space-y-3">
+          {[['name','Your name']].map(([k,l])=><input key={k} aria-label={t(l)} placeholder={t(l)} className={box} value={v[k]} onChange={e=>setV({...v,[k]:e.target.value})}/>)}
+          <textarea aria-label={t('Tribute note')} placeholder={t('Tribute note')} rows="4" className={box} value={v.note} onChange={e=>setV({...v,note:e.target.value})}/>
+          <p role="alert" className="text-amber-300 text-sm">{t(err)}</p>
+          <button type="button" disabled={busy} onClick={send} className="rounded-full bg-[#2563EB] text-white px-7 py-3 font-semibold disabled:opacity-60">{t('Send message')}</button>
+          <p role="status" className="text-emerald-300 text-sm">{status}</p>
+        </div></div>
+    </div>
+    <address dir="ltr" className="relative not-italic max-w-5xl mx-auto mt-14 pt-8 border-t border-slate-700 flex flex-wrap justify-center gap-4">
+      <a href="mailto:juri4j8j@gmail.com" className="rounded-full border border-blue-400 px-6 py-3 text-white">✉ juri4j8j@gmail.com</a>
+      <a href="tel:+966546993962" className="rounded-full border border-blue-400 px-6 py-3 text-white">☎ 054-699-3962</a>
+    </address>
+  </section>;
+}
+
+function App(){
+  const [cat,pick]=useState(CATS[0]),[lang,setLang]=useState('en');
+  LANG=lang;
+  useEffect(()=>{const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr'},[lang]);
+  return <MotionConfig reducedMotion="user"><button type="button" lang={lang==='en'?'ar':'en'} onClick={()=>setLang(lang==='en'?'ar':'en')} className="fixed z-50 end-3 rounded-full bg-slate-950/80 backdrop-blur border border-white/25 px-4 py-1 text-xs sm:text-sm font-semibold text-white" style={{top:'calc(4px + env(safe-area-inset-top,0px))'}}>{lang==='en'?'العربية':'English'}</button><Nav/><main><Hero/><About/><Dedication/><Spotlight/><Showcase cat={cat} pick={pick}/><Contact/></main><footer className="bg-[#080B12] text-slate-400 text-center text-sm py-8">{t('Juri Altuwaijiri')}</footer></MotionConfig>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
